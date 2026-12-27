@@ -161,6 +161,8 @@ SelectPrevItem(edict_t *ent, int itflags)
 	for (i = 1; i <= MAX_ITEMS; i++)
 	{
 		index = (cl->pers.selected_item + MAX_ITEMS - i) % MAX_ITEMS;
+		if (index < 0)
+			continue; // nothing was selected (-1), and all of the items were gone through
 
 		if (!cl->pers.inventory[index])
 		{
@@ -193,7 +195,7 @@ ValidateSelectedItem(edict_t *ent)
 
 	cl = ent->client;
 
-	if (cl->pers.inventory[cl->pers.selected_item])
+	if (cl->pers.selected_item >= 0 && cl->pers.inventory[cl->pers.selected_item])
 	{
 		return; /* valid */
 	}

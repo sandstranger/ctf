@@ -1305,7 +1305,7 @@ PutClientInServer(edict_t *ent)
 		memcpy(userinfo, client->pers.userinfo, sizeof(userinfo));
 
 		/* this is kind of ugly, but it's how we want to handle keys in coop */
-		for (n = 0; n < MAX_ITEMS; n++)
+		for (n = 0; n < game.num_items; n++)	//(the list is shorter than MAX_ITEMS)
 		{
 			if (itemlist[n].flags & IT_KEY)
 			{
@@ -1392,7 +1392,7 @@ PutClientInServer(edict_t *ent)
 		}
 	}
 
-	client->ps.gunindex = gi.modelindex(client->pers.weapon->view_model);
+	client->ps.gunindex = client->pers.weapon ? gi.modelindex(client->pers.weapon->view_model) : 0;	//(none after a death)
 
 	/* clear entity state values */
 	ent->s.effects = 0;

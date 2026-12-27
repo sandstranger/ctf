@@ -144,7 +144,7 @@ BeginIntermission(const edict_t *targ)
 				}
 
 				/* strip players of all keys between units */
-				for (n = 0; n < MAX_ITEMS; n++)
+				for (n = 0; n < game.num_items; n++)	//(the list is shorter than MAX_ITEMS)
 				{
 					if (itemlist[n].flags & IT_KEY)
 					{
