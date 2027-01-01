@@ -412,7 +412,8 @@ HuntTarget(edict_t *self)
 	}
 	else
 	{
-		self->monsterinfo.run(self);
+		if (self->monsterinfo.run)	/* (a turret's driver has no legs) */
+			self->monsterinfo.run(self);
 	}
 
 	VectorSubtract(self->enemy->s.origin, self->s.origin, vec);
@@ -474,7 +475,8 @@ FoundTarget(edict_t *self)
 	self->monsterinfo.pausetime = 0;
 
 	/* run for it */
-	self->monsterinfo.run(self);
+	if (self->monsterinfo.run)
+		self->monsterinfo.run(self);
 }
 
 /*
